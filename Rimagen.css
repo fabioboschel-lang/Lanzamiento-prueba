@@ -1,0 +1,205 @@
+/* ===================== */
+/* 🌌 RIMAGEN SCREEN */
+/* ===================== */
+
+.rimg-screen{
+  position: fixed;
+  inset: 0;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  padding: 42px 22px 34px;
+
+  background:
+    radial-gradient(circle at top left, #1b1f3f 0%, #10152d 42%, #06070d 100%);
+
+  overflow: hidden;
+}
+
+/* ambient */
+
+.rimg-screen::before{
+  content:"";
+  position: absolute;
+  inset: -20%;
+
+  background:
+    radial-gradient(circle at 20% 15%, rgba(0,180,255,.10), transparent 25%),
+    radial-gradient(circle at 80% 30%, rgba(255,120,40,.10), transparent 28%),
+    radial-gradient(circle at 50% 100%, rgba(255,255,255,.04), transparent 30%);
+
+  pointer-events: none;
+}
+
+/* ===================== */
+/* CONTENT */
+/* ===================== */
+
+.rimg-content{
+  position: relative;
+  z-index: 2;
+
+  max-width: 520px;
+  margin: 0 auto;
+
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* title */
+
+.rimg-title{
+  margin: 0;
+
+  color: white;
+
+  font-size: 2.2rem;
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+
+/* text */
+
+.rimg-text{
+  margin: 0;
+
+  color: rgba(255,255,255,.72);
+
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* ===================== */
+/* UPLOAD BOX */
+/* ===================== */
+
+.rimg-upload{
+  margin-top: 10px;
+}
+
+.rimg-box{
+  width: 170px;
+  height: 170px;
+
+  margin: 0 auto;
+
+  border-radius: 28px;
+
+  border: 2px dashed rgba(255,255,255,.18);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background:
+    linear-gradient(145deg, rgba(24,28,52,.8), rgba(10,12,22,.8));
+
+  box-shadow:
+    0 18px 42px rgba(0,0,0,.35),
+    inset 0 1px 0 rgba(255,255,255,.05);
+
+  cursor: pointer;
+
+  transition: transform .18s ease, border-color .18s ease;
+}
+
+.rimg-box:hover{
+  transform: translateY(-2px);
+  border-color: rgba(0,180,255,.35);
+}
+
+/* plus */
+
+.rimg-plus{
+  font-size: 3rem;
+  font-weight: 900;
+
+  color: rgba(255,255,255,.7);
+}
+
+/* preview */
+
+.rimg-preview{
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  border-radius: 26px;
+}
+
+/* ===================== */
+/* BOTTOM */
+/* ===================== */
+
+.rimg-bottom{
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  justify-content: center;
+
+  padding-bottom: 28px;
+}
+
+/* button */
+
+.rimg-btn{
+  width: 78%;
+  max-width: 460px;
+
+  height: 64px;
+
+  border: none;
+  border-radius: 999px;
+
+  background: linear-gradient(145deg, #22b8ff, #0095ff);
+
+  color: white;
+
+  font-size: 1.04rem;
+  font-weight: 900;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 18px 40px rgba(0,140,255,.28);
+
+  transition: transform .18s ease, opacity .18s ease;
+}
+
+.rimg-btn:active{
+  transform: scale(.985);
+}
+
+/* disabled */
+
+.rimg-btn.disabled{
+  opacity: .4;
+  pointer-events: none;
+
+  background: linear-gradient(145deg, #5c6174, #3c4254);
+}
+
+/* responsive */
+
+@media (max-width: 430px){
+
+  .rimg-box{
+    width: 150px;
+    height: 150px;
+  }
+
+  .rimg-title{
+    font-size: 1.9rem;
+  }
+
+  .rimg-btn{
+    width: 86%;
+    height: 60px;
+  }
+
+}
